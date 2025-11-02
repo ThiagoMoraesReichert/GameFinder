@@ -15,7 +15,7 @@ module.exports = {
         const hashedPassword = await bcrypt.hash(password, 10)
 
         if(!name || !password){
-            return res.status(400).json({ error: "Nome/Senha está incorreto" })
+            return res.status(400).json({ error: "Nome/Senha incorreto" })
         }
 
         if (userExists) {
@@ -53,11 +53,11 @@ module.exports = {
         }
 
         if (!user) {
-            return res.status(404).json({ error: "Nome/Senha está incorreto" })
+            return res.status(404).json({ error: "Nome/Senha incorreto" })
         }
 
         if (!isPasswordValid) {
-            return res.status(401).json({ error: "Nome/Senha está incorreto" })
+            return res.status(401).json({ error: "Nome/Senha incorreto" })
         }
 
         return res.json({ message: "Sucesso ao logar", user })
