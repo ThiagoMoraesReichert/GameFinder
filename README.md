@@ -75,3 +75,11 @@ npm start
 
 # Observações
 O pasta backend conta com uma pasta de ``testes`` afim de testar os controllers disponíveis utilizando a biblioteca **Jest**. 
+Para adicionar ou editar os casos de teste, entre na pasta ```backend/test/``. 
+
+Caso deseje iniciar os casos de teste através do jest, use o scrip já configurado no ``package.json``
+Usando o comando (no terminal do backend):
+```bash
+npm test
+```
+
