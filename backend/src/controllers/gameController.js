@@ -24,7 +24,7 @@ module.exports = {
         return res.json(response.data.results)
       } catch (error) {
         console.error(error)
-        return res.status(500).json({ error: 'Erro ao carregar categorias' })
+        return res.status(500).json({ error: 'Erro ao carregar jogos por categorias' })
       }
   },
   async readGames(req, res) {

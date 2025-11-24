@@ -45,22 +45,23 @@ module.exports = {
 
     async login(req, res) {
         const { name, password } = req.body
-        const user = await User.findOne({ name })
-        const isPasswordValid = await bcrypt.compare(password, user.password)
 
         if (!name || !password) {
             return res.status(400).json({ error: "Nome/Senha é necessário" })
         }
 
+        const user = await User.findOne({ name })
+
         if (!user) {
             return res.status(404).json({ error: "Nome/Senha incorreto" })
         }
+
+        const isPasswordValid = await bcrypt.compare(password, user.password)
 
         if (!isPasswordValid) {
             return res.status(401).json({ error: "Nome/Senha incorreto" })
         }
 
         return res.json({ message: "Sucesso ao logar", user })
-}
-
+    }
 }
